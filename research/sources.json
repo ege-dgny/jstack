@@ -1,0 +1,150 @@
+{
+  "retrieved": "2026-12-14T04:34:36.953255+00:00",
+  "sources": [
+    {
+      "id": "rez",
+      "url": "https://x.com/RezAIT00/status/2132280036535214427",
+      "via": "api.fxtwitter.com",
+      "files": [
+        {
+          "path": "media/rez.json",
+          "bytes": 6102,
+          "sha256": "a1d2576a75596083bf08835d067e754af6ac81c522162ca041675bc72ecacbd2"
+        },
+        {
+          "path": "screenshots/rez1.png",
+          "bytes": 801431,
+          "sha256": "b4183224e89dcdf26e4b234c909529b93af0152e52a814c9f75acb285c81f6d3"
+        },
+        {
+          "path": "screenshots/rez2.png",
+          "bytes": 815693,
+          "sha256": "4d7226292ad45fe04894193e298326fb20619b534072db98b10182627aaaf328"
+        },
+        {
+          "path": "screenshots/rez3.png",
+          "bytes": 166144,
+          "sha256": "4752e63a4b7d74d4f252c41ea9a08e5343dabde092c27d406f0a6c9bed2c923d"
+        }
+      ]
+    },
+    {
+      "id": "alex",
+      "url": "https://x.com/alexmichael/status/2132228299363397712",
+      "via": "api.fxtwitter.com",
+      "files": [
+        {
+          "path": "media/alex.json",
+          "bytes": 10127,
+          "sha256": "d84fb43cca491801782cea6963340512b85ecde589315844b140d0221128f63e"
+        },
+        {
+          "path": "media/alex.mp4",
+          "bytes": 4586181,
+          "sha256": "6888a4cd06bb08c7decd0a86f2b4538e94da48ba1d0820e1142c2fbd7a663cf4",
+          "seconds": 48.9
+        }
+      ]
+    },
+    {
+      "id": "lauren",
+      "url": "https://x.com/poteto/status/2131783153215766591",
+      "via": "api.fxtwitter.com",
+      "files": [
+        {
+          "path": "media/lauren.json",
+          "bytes": 4764,
+          "sha256": "52ae34b49218926037014bd3981ad9aa60fad6a17d0bcc4627428579559263ff"
+        }
+      ]
+    },
+    {
+      "id": "Dg5jdWHM6Tt",
+      "url": "https://www.instagram.com/reel/Dg5jdWHM6Tt/",
+      "via": "Instagram captioned embed",
+      "files": [
+        {
+          "path": "media/Dg5jdWHM6Tt.txt",
+          "bytes": 341,
+          "sha256": "6111b968d8c560a7a654647fcb4122ff4958119bdd207edb1b278fd0ebeb0dff"
+        },
+        {
+          "path": "media/Dg5jdWHM6Tt.mp4",
+          "bytes": 3345194,
+          "sha256": "5a11177c180d81ba3a29728f52ecd88a2542f931bca986198e7b05f50bf8a37f",
+          "seconds": 28.580907
+        }
+      ]
+    },
+    {
+      "id": "Dg2qI8wz1xd",
+      "url": "https://www.instagram.com/reel/Dg2qI8wz1xd/",
+      "via": "Instagram captioned embed",
+      "files": [
+        {
+          "path": "media/Dg2qI8wz1xd.txt",
+          "bytes": 465,
+          "sha256": "baa9d90554fff78a3c3a95bfec7025f34f2571e642d89cae51ff101bf68f4232"
+        },
+        {
+          "path": "media/Dg2qI8wz1xd.mp4",
+          "bytes": 8577624,
+          "sha256": "a7af1f3a4a598603640a005b90be873c486f189e04a13ceb4a80340b4af838ff",
+          "seconds": 60.136825
+        }
+      ]
+    },
+    {
+      "id": "Dg2qE-uI4lN",
+      "url": "https://www.instagram.com/reel/Dg2qE-uI4lN/",
+      "via": "Instagram captioned embed",
+      "files": [
+        {
+          "path": "media/Dg2qE-uI4lN.txt",
+          "bytes": 260,
+          "sha256": "0ef32c074473cf5fce5c0c6bbe746805242b7e7b10c48d48d2c353101ad8ddc0"
+        },
+        {
+          "path": "media/Dg2qE-uI4lN.mp4",
+          "bytes": 3199258,
+          "sha256": "486b0f9f05676ea82dbeb1c1631390439849e5dcea5fe4eb83940f48c1160750",
+          "seconds": 27.04839
+        }
+      ]
+    }
+  ],
+  "derived": [
+    {
+      "path": "media/whisper-draft.txt",
+      "bytes": 2771,
+      "sha256": "61f253efc14fc95c17e6befda8df6f2792ff2c9e9e3008491239c31794fe3145"
+    },
+    {
+      "path": "screenshots/alex-15.png",
+      "bytes": 464073,
+      "sha256": "4f4e66275e68cd85f1b09b1b6e7f05123abf4513284605ab6679ba40e9f393c9"
+    },
+    {
+      "path": "screenshots/alex-45.png",
+      "bytes": 619464,
+      "sha256": "80c87881e390cf9acd713a524307699f4d09b2d1b7847b18be60843edb6981ed"
+    }
+  ],
+  "references": [
+    {
+      "path": "references/ECC",
+      "url": "https://github.com/affaan-m/ECC.git",
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53"
+    },
+    {
+      "path": "references/cursor-plugins",
+      "url": "https://github.com/cursor/plugins.git",
+      "commit": "0a7e681e52d45436846fd182ca728e7d5b5f7435"
+    },
+    {
+      "path": "references/gstack",
+      "url": "https://github.com/garrytan/gstack.git",
+      "commit": "48c50b7acc02a3e524ba11b6b1266d9809290f34"
+    }
+  ]
+}

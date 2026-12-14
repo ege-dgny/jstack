@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Floor · jstack</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d0f16;color:#f4f6ff;font:15px system-ui,sans-serif;--line:#2a2e3d;--green:#b3fa6b;--dim:#9ba2b9}
+main,nav{max-width:1260px;margin:auto;padding:0 4%}header{border-bottom:1px solid var(--line)}
+nav,.row,.item{display:flex;align-items:center;gap:14px}nav{height:70px}nav b{font-size:24px;letter-spacing:-1px}
+small,code,.tag,time{font:12px ui-monospace,monospace;color:var(--dim)}small,.tag{text-transform:uppercase;letter-spacing:1px}
+nav span{border-left:1px solid #424655;padding-left:16px;color:#c7cbdb}
+.right{margin-left:auto}#live,.done{color:var(--green)}#live.off,.failed,.overdue{color:#ff887d}
+h1{font-size:clamp(26px,3vw,42px);letter-spacing:-1.5px;margin:6px 0;overflow-wrap:anywhere}
+h2{font-size:17px;letter-spacing:-.3px;margin:0}.hero{margin:32px 0 23px;flex-wrap:wrap}
+#badge{color:var(--green);padding:7px 12px;border:1px solid #506a3d;background:#1b2719;border-radius:6px}
+#metrics,#floor,.grid{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#metrics div,section,.room{background:#161923;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#metrics div{padding:15px 20px}strong{font-size:26px;display:block;letter-spacing:-1px;margin-top:5px}
+#floor{margin:22px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.room svg{width:100%;display:block}.room .row{padding:13px 16px;justify-content:space-between}
+.room b{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.grid{grid-template-columns:1.45fr 1fr;margin-bottom:32px}
+section{padding:0 20px 10px}section>.row{height:56px;border-bottom:1px solid var(--line)}
+.item{padding:12px 0;border-bottom:1px solid #242735;overflow-wrap:anywhere;font-size:14px}
+.item:last-child{border:0}.item div{min-width:0}.item code{display:block;margin-top:4px}
+.item i{font:12px monospace;color:#828aa4}.running{color:#8ddcff}.waiting,.queued{color:var(--dim)}
+time{white-space:nowrap}#events{max-height:390px;overflow:auto}.tag{flex-shrink:0;font-size:11px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}#metrics{grid-template-columns:1fr 1fr}nav span{display:none}.item{gap:8px}#badge{margin-left:0}#metrics div{padding:12px}small{font-size:10px}}
+</style>
+<header><nav>
+<svg width="30" height="32" viewBox="0 0 30 32" aria-hidden="true"><path fill="#b3fa6b" d="M2 2h27l-4 7H0zm1 10h21l-4 7H0zm-2 10h18l-4 7H6z"/></svg>
+<b>jstack</b><span>Studio Floor</span><small class="right" id="live" role="status">Connecting</small>
+</nav></header>
+<main>
+<div class="row hero"><div><small id="run"></small><h1 id="goal">Studio Floor</h1></div><small class="right" id="badge"></small></div>
+<div id="metrics"></div>
+<div id="floor"></div>
+<div class="grid">
+<section><div class="row"><h2>Task board</h2><small id="count" class="right"></small></div><div id="board"></div></section>
+<section><div class="row"><h2>Activity</h2><small class="right">UTC</small></div><div id="events"></div></section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+function el(tag,text,cls=''){
+  const node=document.createElement(tag)
+  node.className=cls
+  node.textContent=text
+  return node
+}
+// Geometry and palettes are local constants. Run data enters the DOM only as text.
+function room(index,task){
+  const [accent,mid,wall]=[['#b0fa7e','#47775c','#213c39'],['#d2a1ff','#855bb9','#372e59'],['#ffb772','#a46351','#492f36']][index]
+  const dark='#121423',shadow='#222435',light='#ebedff'
+  let svg='<svg viewBox="0 0 160 66" shape-rendering="crispEdges" aria-hidden="true">'
+  function box(x,y,w,h,c){svg+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'}
+  box(0,0,160,66,wall)
+  for(let i=0;i<160;i+=16)box(i,0,1,50,shadow)
+  box(0,49,160,17,shadow)
+  for(let x=0;x<160;x+=16)for(let y=51;y<66;y+=7)box(x,y,15,6,wall)
+  box(7,7,36,29,dark);box(9,9,32,24,mid)
+  for(let i=0;i<8;i++){
+    const h=5+(i*13+index*4)%14
+    box(9+i*4,33-h,4,h,shadow)
+    for(let y=0;y<h-2;y+=4)box(10+i*4,34-h+y,1,1,accent)
+  }
+  box(24,8,2,26,dark);box(9,18,32,1,dark)
+  box(117,19,35,3,dark)
+  for(let i=0;i<6;i++)box(119+i*4,10+i%3,3,9-i%3,[mid,accent,shadow][i%3])
+  box(141,14,7,5,light);box(142,10,4,5,'#74c987');box(145,8,3,5,'#93e979')
+  box(56,0,2,6,dark);box(94,0,2,6,dark);box(53,5,46,3,dark);box(55,7,42,2,accent)
+  box(44,37,75,4,mid);box(44,41,75,2,dark);box(46,43,5,14,dark);box(111,43,6,14,dark)
+  for(let i=0;i<2;i++){
+    let x=51+31*i
+    box(x+12,32,4,5,dark);box(x,15,28,19,dark);box(x+2,17,24,14,task?mid:shadow)
+    if(task)for(let j=0;j<4;j++)box(x+4+(j%2)*3,19+j*3,5+(index+j*3+i)%12,1,j%2?light:accent)
+  }
+  box(106,33,5,4,light)
+  box(128,38,12,18,dark);box(130,40,8,2,mid);box(131,51,2,2,accent)
+  box(18,49,10,8,mid);box(21,37,3,12,'#589468');box(16,40,6,5,'#7ad76b');box(23,33,5,8,'#9dde76')
+  box(70,52,20,3,dark);box(78,49,4,10,dark);box(72,58,16,2,dark)
+  if(task){
+    box(72,26,16,14,dark);box(74,24,12,2,dark);box(73,31,14,8,'#eda477')
+    box(73,26,14,8,shadow);box(71,28,3,9,accent);box(86,28,3,9,accent);box(73,24,14,3,accent)
+    box(69,40,22,9,accent);box(71,38,18,3,mid);box(68,42,3,6,mid);box(89,42,3,6,mid)
+  }
+  box(72,42,16,11,dark);box(74,43,12,8,mid)
+  const panel=el('div','','room')
+  panel.innerHTML=svg+'</svg>'
+  const line=el('div','','row')
+  line.append(el('b',task?task.title:'Available'),el('span',task?task.owner:'idle','tag'))
+  panel.append(line)
+  return panel
+}
+function draw(r){
+  const tasks=Object.values(r.tasks),active=tasks.filter(t=>t.state==='running')
+  $('goal').textContent=r.goal
+  $('run').textContent='Megacook  /  '+r.id+'  /  '+(r.revision==='unversioned'?'local':r.revision.slice(0,8))
+  $('badge').textContent=r.state
+  const done=tasks.filter(t=>t.state==='done').length
+  $('metrics').replaceChildren(...[['Workers',active.length+' / '+r.workers],['Completed',done+' / '+tasks.length],['Needs attention',tasks.filter(t=>t.state==='failed'||t.overdue).length],['Budget free',Math.floor(r.available)+'s']].map(([k,v])=>{
+    const d=el('div','');d.append(el('small',k),el('strong',v));return d
+  }))
+  $('floor').replaceChildren(...Array.from({length:r.workers},(_,i)=>room(i,active[i])))
+  $('count').textContent=tasks.length+' tasks'
+  $('board').replaceChildren(...tasks.map((t,i)=>{
+    const row=el('div','','item'),body=el('div',t.title)
+    const detail=t.evidence||t.owner||(t.needs.length?'After '+t.needs.join(', '):'')
+    if(detail)body.append(el('code',detail))
+    const state=t.overdue?'overdue':t.state
+    row.append(el('i',String(i+1).padStart(2,'0')),body,el('span',state,'right tag '+state))
+    return row
+  }))
+  $('events').replaceChildren(...r.events.slice(-60).reverse().map(e=>{
+    const row=el('div','','item');row.append(el('time',e.at.slice(11,19)),el('div',e.message));return row
+  }))
+}
+let last=''
+async function poll(){
+  try{
+    const res=await fetch('/run.json',{cache:'no-store'})
+    if(!res.ok)throw Error()
+    const raw=await res.text()
+    if(raw!==last){draw(JSON.parse(raw));last=raw}
+    $('live').textContent='● Live  /  read only';$('live').className='right'
+  }catch{$('live').textContent='Offline · stale data';$('live').className='right off'}
+  setTimeout(poll,1000)
+}
+poll()
+</script>
+</html>

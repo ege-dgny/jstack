@@ -1,0 +1,10 @@
+{
+  "goal": "Check a release from two agent sessions",
+  "workers": 2,
+  "seconds": 3600,
+  "tasks": [
+    {"id":"audit","title":"Review the diff for regressions","timeout":1200},
+    {"id":"checks","title":"Run the test suite","timeout":1200},
+    {"id":"report","title":"Summarize release readiness","needs":["audit","checks"],"timeout":600}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "goal": "Ship the midnight arcade",
+  "workers": 3,
+  "seconds": 120,
+  "tasks": [
+    {"id":"brief","title":"Load scene brief","timeout":20,"command":["python3","-c","print('Midnight arcade • 3 scenes')"]},
+    {"id":"art","title":"Render neon signage","needs":["brief"],"timeout":20,"command":["python3","-c","import time; time.sleep(6); print('demo frames')"]},
+    {"id":"audio","title":"Mix ambient loops","needs":["brief"],"timeout":20,"command":["python3","-c","import time; time.sleep(10); print('demo audio')"]},
+    {"id":"physics","title":"Check player movement","needs":["brief"],"timeout":20,"command":["python3","-c","import time; time.sleep(14); print('demo movement')"]},
+    {"id":"playtest","title":"Replay a full round","needs":["art","audio","physics"],"timeout":20,"command":["python3","-c","import time; time.sleep(3); print('demo replay')"]},
+    {"id":"package","title":"Bundle release build","needs":["playtest"],"timeout":20,"command":["python3","-c","print('demo complete')"]}
+  ]
+}

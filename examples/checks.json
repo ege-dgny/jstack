@@ -1,0 +1,10 @@
+{
+  "goal": "Verify this jstack checkout",
+  "workers": 2,
+  "seconds": 180,
+  "tasks": [
+    {"id":"engine","title":"Exercise transactions and dispatch","command":["python3","-m","unittest","discover","-s","tests","-p","test_engine.py"]},
+    {"id":"skills","title":"Validate installation and removal","command":["python3","-m","unittest","discover","-s","tests","-p","test_install.py"]},
+    {"id":"preview","title":"Preview local skill updates","needs":["engine","skills"],"command":["python3","install.py","--dry-run"]}
+  ]
+}
