@@ -13,7 +13,7 @@ Evidence codes refer to the [viewing log](transcripts/README.md). Each engineeri
 | C 08–17 | Strings together terse verbs to steer work in progress | In `/megacook`, identify the changed priority, preserve finished work and update remaining assignments. |
 | C 17–23, A 00–23 | Treats extra budget as room for more effort | `/juice` proposes the next useful experiment and reports cost limits. |
 | C 24–30 | Separates rough intent from code execution | `/rageprompt` extracts acceptance criteria. `/megacook` carries them through a run. |
-| C 30–44 | Checks progress and jokes about firing workers | `/studio` shows work products. Confirm that playtesting was outside the brief before flagging drift. |
+| C 30–44 | Checks progress and jokes about firing workers | `jstack status RUN` lists task evidence. Confirm that playtesting was outside the brief before flagging drift. |
 | C 44–53 | Repeats intensifiers to demand persistence | `/lockin` follows an objective through retries while tracking progress. |
 | C 53–60 | Reverses course when the host lags | `/pause` takes priority over any persistence cue. |
 | G 00–02, R narrative | Delegates Git by intent | `/gitthis` starts with status and diff. Request a specific operation when intent remains ambiguous. |

@@ -1,5 +1,4 @@
 from concurrent.futures import ThreadPoolExecutor
-from http.client import HTTPConnection
 import json
 import sys
 import tempfile
@@ -9,7 +8,6 @@ from unittest.mock import patch
 
 from jstack.engine import Store, validate
 from jstack.__main__ import run_commands
-from jstack.studio import server
 
 
 def task(key, **kw):
@@ -106,25 +104,3 @@ class EngineTests(unittest.TestCase):
         plan = self.create(task("a", timeout=1, command=[sys.executable, "-c", "import time; time.sleep(5)"]))
         run_commands(self.db, "test", plan)
         self.assertIn("timeout", self.db.read("test")["tasks"]["a"]["evidence"])
-
-    def test_studio(self):
-        self.create(task("a"))
-        worker = self.db.claim("test", "codex")
-        with server(self.db, "test", 0) as http:
-            thread = threading.Thread(target=http.serve_forever, daemon=True)
-            thread.start()
-            try:
-                for method, path, headers, expected in [
-                    ("GET", "/", {}, 200), ("GET", "/run.json", {}, 200),
-                    ("GET", "/runs.db", {}, 404), ("POST", "/", {}, 501),
-                    ("GET", "/", {"Host": "invalid"}, 403)
-                ]:
-                    conn = HTTPConnection("127.0.0.1", http.server_port, timeout=3)
-                    conn.request(method, path, headers=headers)
-                    response = conn.getresponse()
-                    self.assertEqual(response.status, expected)
-                    self.assertNotIn(worker["ticket"], response.read().decode())
-                    conn.close()
-            finally:
-                http.shutdown()
-                thread.join()

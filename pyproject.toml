@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "jstack-megacook"
 version = "0.1.0"
-description = "Local orchestration and Studio Floor for Codex and Claude Code"
+description = "Local CLI orchestration for Codex and Claude Code"
 requires-python = ">=3.9"
 readme = "README.md"
 
@@ -14,6 +14,3 @@ jstack = "jstack.__main__:main"
 
 [tool.setuptools]
 packages = ["jstack"]
-
-[tool.setuptools.package-data]
-jstack = ["studio.html"]

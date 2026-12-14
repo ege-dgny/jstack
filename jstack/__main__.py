@@ -84,7 +84,6 @@ def parser():
         "recover": "Fail a stranded claim after confirming its worker stopped",
         "extend": "Add worker-seconds to the run",
         "checkpoint": "Save a handoff note and print a state snapshot",
-        "studio": "Open a read-only localhost dashboard",
     }.items():
         sub = subs.add_parser(action, help=help_text)
         sub.add_argument("run_id")
@@ -105,8 +104,6 @@ def parser():
             sub.add_argument("note")
         if action == "extend":
             sub.add_argument("seconds")
-        if action == "studio":
-            sub.add_argument("--port", type=int, default=4191)
     return p
 
 
@@ -121,10 +118,6 @@ def main():
                 db.create(name, plan)
             else:
                 run_commands(db, name, plan)
-        elif action == "studio":
-            from .studio import serve
-            serve(db, name, args.port)
-            return 0
         elif action == "claim":
             task = db.claim(name, args.owner, key=args.task)
             require(task, "No eligible manual task or capacity")

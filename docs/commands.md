@@ -20,7 +20,6 @@ These [installable skills](../README.md) run as instructions inside the selected
 | `/promptvengers <decision>` | Collect independent product, engineering and QA critiques. Return a recommendation, dissent and the test that could resolve it. | R narrative |
 | `/battle <brief> [count]` | Compare two candidates by default using a rubric fixed before the run. Return scores and a verified winner or explain why none qualifies. Keep all artifacts. | L1, pstack |
 | `/lockin <objective>` | Focus on one measurable outcome. Allow a second attempt only with new evidence and budget. Return the metric or a concrete blocker. | C 44–53 |
-| `/studio [run]` | Assemble a read-only roster, freshness times, spend if known, changes, previews and QA links. Reconcile counts against recorded tasks and flag missing evidence. | A 15–45 |
 | `/pause [run]` | Stop dispatch, request a safe pause from owned workers and checkpoint. List acknowledgements and anything still running. Resume only on explicit instruction. | C 53–57 |
 
 ## Prompting and workspace

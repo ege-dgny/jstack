@@ -52,6 +52,6 @@ for doc in docs:
             anchors = [re.sub(r'[^\w -]', '', h.lower()).replace(' ', '-') for h in headings]
             check(fragment in anchors, f"Missing heading in {target}: {fragment}")
 commands = re.findall(r'^\| `/(\w+)', (root / "docs/commands.md").read_text(), re.M)
-check(len(commands) == len(set(commands)) == 33, "Check command count and duplicates")
+check(len(commands) == len(set(commands)) == 32, "Check command count and duplicates")
 print(f"Verified {len(sources)} sources, {len(files)} files, {clips} playable clips, "
       f"3 repositories, {len(docs)} documents and {len(commands)} command names.")

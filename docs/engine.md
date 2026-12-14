@@ -33,7 +33,7 @@ Start from [the team plan](../examples/team.json). Keep sessions in the same tru
 
 ```sh
 python3 -m jstack create release examples/team.json
-python3 -m jstack studio release
+python3 -m jstack status release
 ```
 
 In the Codex session ask for `$swarm claim audit in engine run release and review the diff`. In Claude Code ask for `/swarm claim checks in engine run release and run the tests`. Each session uses its own ticket. The equivalent CLI operations for one worker are below.
@@ -62,8 +62,8 @@ python3 -m jstack resume release
 - After a crash, check for live workers and reconcile their files. Only after confirming the worker stopped, use `jstack recover release audit --worker-stopped`. This records failure and invalidates its ticket. Use `jstack retry release audit` to requeue it. Add time explicitly with `jstack extend release 300`. Recovery charges the elapsed interval, including downtime.
 - Exit codes are 0 for success, 1 for incomplete command runs or failed task reports, 2 for invalid operations and 130 for keyboard interruption.
 
-## Studio Floor
+## Terminal status
 
-`jstack studio release --port 4191` serves a read-only board at http://127.0.0.1:4191 with one-second polling and a stale-data indicator. Stop with Ctrl+C. The view includes task titles, evidence, events and notes. Anyone with access to that loopback address can read the view. Keep it local. Tickets and log contents are excluded from the status endpoint.
+Run `jstack status RUN` for a JSON snapshot of task owners, evidence, remaining budget and events. On systems with `watch`, use `watch -n 2 jstack status RUN` for periodic updates. Status output excludes claim tickets.
 
 Use a private local directory for `.jstack/`. Add it to the target project's Git ignore rules before running. The database and command logs can contain sensitive information. SQLite transactions coordinate multiple local processes. Distributed coordination and shared network filesystems are outside the supported configuration.

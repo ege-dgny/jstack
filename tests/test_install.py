@@ -26,7 +26,7 @@ class InstallTests(unittest.TestCase):
         return result.stdout
 
     def test_catalog_and_round_trip(self):
-        self.assertEqual(len(NAMES), 33)
+        self.assertEqual(len(NAMES), 32)
         self.run_install("--dry-run")
         self.assertFalse(list(self.project.iterdir()))
         self.run_install()
@@ -54,6 +54,22 @@ class InstallTests(unittest.TestCase):
         self.assertIn("name: jstack-swarm\n", (self.claude / "jstack-swarm/SKILL.md").read_text())
         self.run_install("--prefix", "jstack-", "--uninstall")
         self.assertEqual(other.read_text(), "existing")
+
+    def test_retired_skill_cleanup(self):
+        import hashlib
+        body = b"---\nname: jstack-studio\n---\n"
+        data = body + b"\n<!-- jstack sha256 " + hashlib.sha256(body).hexdigest().encode() + b" -->\n"
+        old = self.codex / "jstack-studio/SKILL.md"
+        edited = self.claude / "jstack-studio/SKILL.md"
+        for path in (old, edited):
+            path.parent.mkdir(parents=True)
+            path.write_bytes(data)
+        edited.write_bytes(data + b"local edits")
+        self.run_install("--prefix", "jstack-", "--dry-run")
+        self.assertTrue(old.exists())
+        self.run_install("--prefix", "jstack-")
+        self.assertFalse(old.exists())
+        self.assertEqual(edited.read_bytes(), data + b"local edits")
 
     def test_legacy_command(self):
         command = self.project / ".claude/commands/gitthis.md"

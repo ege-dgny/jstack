@@ -35,6 +35,15 @@ def plan(root, hosts, prefix, remove):
     conflicts = []
     for host in hosts:
         base = root / HOSTS[host]
+        # Retire only unchanged installer-owned copies on upgrade.
+        if not re.fullmatch(r"[a-z0-9-]*", prefix):
+            raise ValueError("Invalid skill prefix")
+        retired = base / "skills" / (prefix + "studio") / "SKILL.md"
+        if not any(p.is_symlink() for p in (base, base / "skills", retired.parent, retired)):
+            if retired.is_file():
+                old = retired.read_bytes()
+                if managed(old):
+                    jobs.append(("remove", retired, old, None))
         for folder in sorted(SOURCE.iterdir()):
             if not folder.is_dir():
                 continue

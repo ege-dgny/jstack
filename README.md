@@ -1,12 +1,10 @@
 # jstack · Juicer Stack
 
-**Give the swarm a job board.** 33 skills for Codex and Claude Code, a local task runner, and a live pixel-art studio where you can see who’s working, what finished and what needs attention.
+**Run your swarm from the terminal.** jstack combines 32 skills for Codex and Claude Code with a local CLI for parallel tasks, worker budgets and resumable runs.
 
 Inspired by xQc’s Megacook streams. Independent community project, unaffiliated with xQc.
 
-[Try the engine](#try-the-engine) · [Install skills](#install-skills) · [All 33 commands](docs/commands.md) · [Engine guide](docs/engine.md) · [Download demo video](https://raw.githubusercontent.com/ege-dgny/jstack/main/docs/demo.mp4)
-
-![Studio Floor with three active workers, dependencies, time budget and activity log](docs/studio.png)
+[Try the engine](#try-the-engine) · [Install skills](#install-skills) · [All 32 commands](docs/commands.md) · [Engine guide](docs/engine.md)
 
 ## Try the engine
 
@@ -16,16 +14,11 @@ Python 3.9+ and Git. The demo needs no API keys, model calls or runtime dependen
 git clone https://github.com/ege-dgny/jstack.git
 cd jstack
 python3 -m jstack create arcade examples/demo.json
-python3 -m jstack studio arcade
-```
-
-Open **http://127.0.0.1:4191**. In a second terminal in the same checkout, start the run.
-
-```sh
 python3 -m jstack run arcade examples/demo.json
+python3 -m jstack status arcade
 ```
 
-Watch one brief unlock three parallel tasks, then a playtest and a final build. The [demo](examples/demo.json) simulates game work with timers. The scheduler, reservations, logs and progress are real. To run actual checks, try [the test plan](examples/checks.json). Only execute plans you trust. Commands run with your local permissions.
+One brief unlocks three parallel tasks, then a playtest and a final build. The [demo](examples/demo.json) simulates game work with timers. The scheduler, reservations, logs and progress are real. To run actual checks, try [the test plan](examples/checks.json). Only execute plans you trust. Commands run with your local permissions.
 
 ## What you can do
 
@@ -37,7 +30,7 @@ Watch one brief unlock three parallel tasks, then a playtest and a final build. 
 | Pause and pick up later | Stop new claims, save a handoff and resume from SQLite |
 | Check the actual result | `$proveit the installer preserves locally edited skills` |
 
-The skills are portable instructions. The engine runs local command arrays and tracks work claimed by existing agent sessions. It never starts paid agents automatically. The dashboard shows registered tasks only.
+The skills are portable instructions. The engine runs local command arrays and tracks work claimed by existing agent sessions. It never starts paid agents automatically.
 
 ## Install skills
 
@@ -57,7 +50,7 @@ Start a fresh agent session in that directory. Try a read-only request first.
 | Coordinate work | `$swarm in parallel, review rendering and tests separately` | `/swarm in parallel, review rendering and tests separately` |
 | Verify a claim | `$proveit the installer preserves edited skills` | `/proveit the installer preserves edited skills` |
 
-See the [full command catalog](docs/commands.md) for inputs, expected outputs and manual acceptance scenarios. Skills provide instructions to the model. For example, `studio` reports available evidence, and `pause` requests a cooperative stop once the host processes the message. Neither can monitor or interrupt a different session independently.
+See the [full command catalog](docs/commands.md) for inputs, expected outputs and manual acceptance scenarios.
 
 ## Install elsewhere, update or remove
 
@@ -76,7 +69,7 @@ python3 install.py --target /path/to/project --host claude --prefix jstack- --un
 
 Start with [how xQc delegates](research/prompting-habits.md), then explore the [utility inventory](research/utilities.md) and [command catalog](docs/commands.md).
 
-A typical flow would turn a rough complaint into a testable brief with `/rageprompt`, split independent work with `/swarm`, check progress with `/studio` and demonstrate the outcome with `/proveit`. A user can interrupt with `/pause`.
+A typical flow would turn a rough complaint into a testable brief with `/rageprompt`, split independent work with `/swarm`, check progress with `jstack status RUN` and demonstrate the outcome with `/proveit`. A user can interrupt with `/pause`.
 
 - [Viewing log](research/transcripts/README.md) covers four clips, three screenshots and the accompanying posts.
 - [Reference comparison](research/reference-comparison.md) explains what jstack borrows from gstack, pstack and ECC.
