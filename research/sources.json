@@ -111,6 +111,25 @@
           "seconds": 27.04839
         }
       ]
+    },
+    {
+      "id": "lesson",
+      "url": "https://x.com/alexmichael/status/2132289701050532012",
+      "via": "api.fxtwitter.com",
+      "retrieved": "2026-12-14T20:16:13.586843+00:00",
+      "files": [
+        {
+          "path": "media/lesson.json",
+          "bytes": 13052,
+          "sha256": "a38dfbbbbb7c0e262b9124731aaaaab5b8e53221538cc2890c1e3e86d0c2ec61"
+        },
+        {
+          "path": "media/lesson.mp4",
+          "bytes": 87390539,
+          "sha256": "1f058e8f700c17b281b1dafd9c051c5e79794955550562f5554b19ffdec7efc4",
+          "seconds": 648.17
+        }
+      ]
     }
   ],
   "derived": [
@@ -128,6 +147,11 @@
       "path": "screenshots/alex-45.png",
       "bytes": 619464,
       "sha256": "80c87881e390cf9acd713a524307699f4d09b2d1b7847b18be60843edb6981ed"
+    },
+    {
+      "path": "media/lesson-draft.txt",
+      "bytes": 12456,
+      "sha256": "27fc2d0af5d4949fcc5bb4da3461a400d61e554b7d07fbba4cb072677ef248e6"
     }
   ],
   "references": [

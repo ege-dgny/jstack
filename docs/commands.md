@@ -2,6 +2,16 @@
 
 These [installable skills](../README.md) run as instructions inside the selected agent. Names are jstack inventions. [Source codes](../research/transcripts/README.md) identify inspiration, with R for Rez and L for Lauren. [Upstream names](../research/reference-comparison.md) identify engineering precedents. J means an original extension.
 
+## How the five core skills work together
+
+Start with the desired output. A rewrite alone belongs to rageprompt. For an implementation use megacook. Swarm divides **different outputs** and battle compares **the same output** across independent attempts. Proveit checks the user-visible claim directly. These procedures also work individually without the engine.
+
+[The coaching lesson](../research/transcripts/README.md#coaching-lesson) informs three choices.
+
+- **Read the dictionary.** Consult project language first. Translate a complaint into a term, define it and explain which observation separates it from a competing explanation. The dictionary skill can help.
+- **Increase entropy.** Preserve details that narrow the answer or inspire a distinct solution. A reference frame, counterexample or protected behavior carries information. Repeating “harder” does not change the acceptance test.
+- **Use spells.** Discover an installed workflow with spells. For recurring corrections propose a rule with a trigger, an action and an exception. Use cookbook for a draft if requested. Never silently save a preference or install a new skill.
+
 ## Shared execution rules
 
 - Author each workflow once in `skills/<name>/SKILL.md`. Project installations expose the same brief through Claude Code’s `/name` and Codex’s `$name`. Accept natural-language arguments and attached files. Resolve paths from the chosen workspace.

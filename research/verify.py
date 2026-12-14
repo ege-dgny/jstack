@@ -16,7 +16,7 @@ def check(condition, message):
 
 
 sources = manifest["sources"]
-check(len({s["id"] for s in sources}) == len(sources) == 6, "Expected six sources")
+check(len({s["id"] for s in sources}) == len(sources) == 7, "Expected seven sources")
 files = [f for source in sources for f in source["files"]] + manifest["derived"]
 clips = 0
 for entry in files:
@@ -28,7 +28,7 @@ for entry in files:
         subprocess.run(["ffmpeg", "-v", "error", "-xerror", "-i", path,
                         "-map", "0:v:0", "-map", "0:a:0", "-f", "null", "-"], check=True)
         clips += 1
-check(clips == 4, "Expected four clips")
+check(clips == 5, "Expected five clips")
 check(len(manifest["references"]) == 3, "Expected three reference repositories")
 for repo in manifest["references"]:
     def git(*args):

@@ -20,6 +20,18 @@ python3 -m jstack status arcade
 
 One brief unlocks three parallel tasks, then a playtest and a final build. The [demo](examples/demo.json) simulates game work with timers. The scheduler, reservations, logs and progress are real. To run actual checks, try [the test plan](examples/checks.json). Only execute plans you trust. Commands run with your local permissions.
 
+## Five workflows to start with
+
+| Intent | Claude Code | Codex | What comes back |
+| --- | --- | --- | --- |
+| Turn a rant into a brief | `/rageprompt` | `$rageprompt` | One prompt that preserves examples, taste and boundaries |
+| Deliver a working change | `/megacook` | `$megacook` | Integrated work with a replayable check for each requirement |
+| Divide independent work | `/swarm` | `$swarm` | An owner and result per task, plus the combined check |
+| Compare approaches | `/battle` | `$battle` | Isolated trials, common tests and a reasoned decision or tie |
+| Challenge a claim | `/proveit` | `$proveit` | A counterexample, bounded verification or an explicit gap |
+
+Try `/rageprompt I hit jump BEFORE landing and it eats my press. Leave the height alone.` A useful rewrite identifies **jump buffering**, preserves the normal jump and asks for a replay that distinguishes an early tap from a late one. [Run the five practice cases](tests/field/README.md) or [read the coaching notes](research/transcripts/README.md#coaching-lesson).
+
 ## What you can do
 
 | Workflow | Example |
@@ -71,7 +83,7 @@ Start with [how xQc delegates](research/prompting-habits.md), then explore the [
 
 A typical flow would turn a rough complaint into a testable brief with `/rageprompt`, split independent work with `/swarm`, check progress with `jstack status RUN` and demonstrate the outcome with `/proveit`. A user can interrupt with `/pause`.
 
-- [Viewing log](research/transcripts/README.md) covers four clips, three screenshots and the accompanying posts.
+- [Viewing log](research/transcripts/README.md) covers five clips, three screenshots and the accompanying posts.
 - [Reference comparison](research/reference-comparison.md) explains what jstack borrows from gstack, pstack and ECC.
 - [Design principles](docs/philosophy.md) describe how to translate expressive prompts into bounded work.
 - [Source manifest](research/sources.json) pins repository revisions and records local asset sizes and SHA-256 hashes.

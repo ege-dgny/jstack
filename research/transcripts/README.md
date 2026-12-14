@@ -53,3 +53,20 @@ Photos 1 (`rez1.png`) and 2 (`rez2.png`) show xQc. Photo 3 (`rez3.png`) records 
 ## L · [Lauren](https://x.com/poteto/status/2131783153215766591) · post
 
 Seven suggested prompts, followed by a game vocabulary list. [Utilities](../utilities.md#laurens-playbook) maps each suggestion to a testable capability. These are examples from Lauren, with no attached execution footage.
+
+## Coaching lesson
+
+[Alex’s edit of the coaching call](https://x.com/alexmichael/status/2132289701050532012) runs 10 minutes 48 seconds. The following notes combine the post’s chapter guide with a local machine transcript. Speaker labels follow the post. These are paraphrases and design interpretations, not measurements of model behavior.
+
+| Time | Advice | Application |
+|---|---|---|
+| 00:27–01:26 | Lauren suggests showing visual references, asking for the vocabulary and iterating against a target. | Rageprompt grounds the brief in specific evidence. Proveit compares the same scene under matched conditions. |
+| 01:26–03:29 | Choose achievable visuals and test the enjoyable interaction early. | Megacook starts with a playable slice and protects the core interaction. |
+| 03:29–04:24 | Lauren describes turning unscripted speech into a developer brief while retaining the speaker’s intent. | Read local definitions, explain a term and preserve unusual constraints. |
+| 04:25–04:54 | Local iteration keeps feedback visible. Communication overhead can erase the value of dividing work. | Swarm checks dependencies and keeps coupled work together. |
+| 04:55–05:29 | Thariq uses entropy informally for the extra information in a highly specific prompt. More details can suggest directions a generic request would miss. | Preserve informative contrasts. No temperature change, randomization or numerical entropy score is implied. |
+| 05:30–07:08 | Iterate on actual play, adjust parameters live and record which moments feel right or wrong. | Look for an existing tuning surface and timestamp the moment being judged. |
+| 07:08–08:04 | Collect references, rules and design intent in one shared workspace. | Read relevant project notes before proposing a solution. |
+| 08:04–08:58 | Lauren suggests five rough prototypes as a good candidate for parallel work. | Battle honors an explicit count, keeps costs bounded and compares distinct ideas fairly. |
+| 09:08–09:44 | Lauren proposes reusing corrections as skills. xQc relates this to building a personal dictionary. | Offer a reusable spell and respect the user's control over persistent changes. |
+| 09:44–10:48 | Return to the question of fun. xQc reflects on discovering more ways to prompt. | Keep player feedback distinct from automated checks. |
