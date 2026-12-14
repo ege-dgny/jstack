@@ -1,14 +1,14 @@
 ---
 name: grief
-description: "Exercise game edge cases in a disposable local play session."
+description: "Exercise boundary cases, interrupted operations and repeated inputs in an isolated local workflow."
 ---
 
 # grief
 
 Input — `<local scenario>` and any supplied context. Work within the user's scope and available budget. Do not provision paid resources, discard work or publish externally without explicit authorization.
 
-Use a local game fixture with resettable state. Define gameplay invariants, seed and limits. Try boundary movement, interrupted pickups and repeated input around transitions through normal game controls. Stop if the environment is shared or lacks isolation.
+Choose a disposable fixture with a verified reset path. State the expected invariant, starting state, limits and observable failure. Stay local. Stop if the target is shared, contains live data or cannot be isolated.
 
-Log starting state, action sequence and first broken invariant. Reset and replay the shortest failing trace. Report reproducibility, scenario counts and untested areas. Leave fixes for an authorized edit pass.
+Use ordinary inputs and controls. Choose cases relevant to the project, such as empty CSV rows, repeated form submissions, resuming a cancelled import or moving at the edge of a game map. Change one condition at a time. Check the persistent outcome as well as the visible response.
 
-Separate observed results from unverified work. Include relevant revision and evidence when available, blockers and the next action.
+Reset and replay the smallest failing sequence. Report inputs, build, expected and observed state, counts, reproducibility and untested boundaries. Keep diagnosis separate from an edit pass.

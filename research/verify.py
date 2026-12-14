@@ -38,7 +38,7 @@ for repo in manifest["references"]:
     check(git("remote", "get-url", "origin") == repo["url"], f"Origin changed in {repo['path']}")
 check((root / "references/cursor-plugins/pstack/README.md").is_file(), "Missing pstack")
 
-docs = [root / "README.md", *research.rglob("*.md"), *(root / "docs").glob("*.md")]
+docs = [root / "README.md", *research.rglob("*.md"), *(root / "docs").rglob("*.md")]
 for doc in docs:
     for link in re.findall(r'\]\(([^)]+)\)', doc.read_text()):
         if link.startswith("https://"):

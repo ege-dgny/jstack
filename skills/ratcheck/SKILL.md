@@ -1,14 +1,12 @@
 ---
 name: ratcheck
-description: "Measure dominant strategies and counterplay in a game ruleset."
+description: "Compare policies and strategies for a ruleset, looking for unintended incentives, dominant choices and tradeoffs."
 ---
 
 # ratcheck
 
 Input — `<ruleset>` and any supplied context. Work within the user's scope and available budget. Do not provision paid resources, discard work or publish externally without explicit authorization.
 
-Define a baseline policy and candidate tactics. Use matched seeds and mirrored starts with equal trial counts. Record wins, draws, losses, time and strategy frequency. Separate simulator behavior from observed human play.
+Identify the intended outcome, affected participants and a counter-metric that could get worse. Compare a baseline with alternatives on identical synthetic inputs. Keep trials local. For example, compare queue scheduling policies on completion time and the longest wait. In games compare win rates and possible counters using mirrored starts.
 
-Try a plausible counter to each apparent winner. Report denominators, paired differences and sensitivity to starting position. Flag small samples and reserve judgments about fun for players.
-
-Separate observed results from unverified work. Include relevant revision and evidence when available, blockers and the next action.
+Record sample size, seed or fixture, paired differences and sensitivity to input order. Check whether a single subgroup bears the cost of a better average. Separate simulations from observed behavior. Give a counterexample or state where the ranking is uncertain. Reserve subjective value judgments for the affected users.

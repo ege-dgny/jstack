@@ -4,21 +4,7 @@
 
 Inspired by xQc’s Megacook streams. Independent community project, unaffiliated with xQc.
 
-[Try the engine](#try-the-engine) · [Install skills](#install-skills) · [All 32 commands](docs/commands.md) · [Engine guide](docs/engine.md)
-
-## Try the engine
-
-Python 3.9+ and Git. The demo needs no API keys, model calls or runtime dependencies.
-
-```sh
-git clone https://github.com/ege-dgny/jstack.git
-cd jstack
-python3 -m jstack create arcade examples/demo.json
-python3 -m jstack run arcade examples/demo.json
-python3 -m jstack status arcade
-```
-
-One brief unlocks three parallel tasks, then a playtest and a final build. The [demo](examples/demo.json) simulates game work with timers. The scheduler, reservations, logs and progress are real. To run actual checks, try [the test plan](examples/checks.json). Only execute plans you trust. Commands run with your local permissions.
+[Codex guide](docs/codex/README.md) · [Demo results](docs/codex/results.md) · [Try the engine](#try-the-engine) · [Install skills](#install-skills) · [All 32 commands](docs/commands.md) · [Engine guide](docs/engine.md)
 
 ## Five workflows to start with
 
@@ -30,13 +16,13 @@ One brief unlocks three parallel tasks, then a playtest and a final build. The [
 | Compare approaches | `/battle` | `$battle` | Isolated trials, common tests and a reasoned decision or tie |
 | Challenge a claim | `/proveit` | `$proveit` | A counterexample, bounded verification or an explicit gap |
 
-Try `/rageprompt I hit jump BEFORE landing and it eats my press. Leave the height alone.` A useful rewrite identifies **jump buffering**, preserves the normal jump and asks for a replay that distinguishes an early tap from a late one. [Run the five practice cases](tests/field/README.md) or [read the coaching notes](research/transcripts/README.md#coaching-lesson).
+Start in Codex with `$spells I maintain a data pipeline. Which skills should I use to investigate a defect?` Then try `$proveit Check whether this migration can safely run twice in disposable SQLite.` For a walkthrough see the [Codex guide](docs/codex/README.md). The [practice cases](tests/field/README.md) and [coaching notes](research/transcripts/README.md#coaching-lesson) explain the design.
 
 ## What you can do
 
 | Workflow | Example |
 | --- | --- |
-| Turn a rough prompt into a brief | `$rageprompt the exit disappears under the neon lights` |
+| Turn a rough prompt into a brief | `$rageprompt the filter resets when I go back to invoices` |
 | Compare implementations in separate worktrees | `/battle try two ways to reduce frame time` |
 | Split work between existing agent sessions | [Claim a release review in Codex and a test pass in Claude Code](docs/engine.md#coordinate-two-agent-sessions) |
 | Pause and pick up later | Stop new claims, save a handoff and resume from SQLite |
@@ -58,8 +44,8 @@ Start a fresh agent session in that directory. Try a read-only request first.
 | Goal | Codex | Claude Code |
 |---|---|---|
 | Find a workflow | `$spells compare two designs` | `/spells compare two designs` |
-| Translate feedback | `$rageprompt the lighting hides the exit` | `/rageprompt the lighting hides the exit` |
-| Coordinate work | `$swarm in parallel, review rendering and tests separately` | `/swarm in parallel, review rendering and tests separately` |
+| Translate feedback | `$rageprompt the report doubles some orders` | `/rageprompt the report doubles some orders` |
+| Coordinate work | `$swarm in parallel, review documentation and tests separately` | `/swarm in parallel, review documentation and tests separately` |
 | Verify a claim | `$proveit the installer preserves edited skills` | `/proveit the installer preserves edited skills` |
 
 See the [full command catalog](docs/commands.md) for inputs, expected outputs and manual acceptance scenarios.
@@ -76,6 +62,20 @@ python3 install.py --target /path/to/project --host claude --prefix jstack- --un
 - Rerun with the same options to update unchanged copies. A checksum protects local edits. Edit the canonical source for lasting changes. Use `--uninstall` with matching options to remove managed copies.
 - Preflight checks catch destination conflicts and same-name project Claude commands before writing. Inspect global or plugin conflicts separately. Use `--prefix jstack-` for names like `$jstack-swarm` and `/jstack-swarm`. A different prefix creates another installation.
 - Run `python3 tests/test_install.py` for installer tests. With both CLIs installed, `JSTACK_HOST_TESTS=1 python3 tests/test_install.py` also checks local discovery in a temporary Git project without submitting a model prompt.
+
+## Try the engine
+
+The optional local runner works independently of the skills. With Git and Python 3.9+, review [the checks plan](examples/checks.json) and run the following in a fresh checkout.
+
+```sh
+git clone https://github.com/ege-dgny/jstack.git
+cd jstack
+python3 -m jstack create verify examples/checks.json
+python3 -m jstack run verify examples/checks.json
+python3 -m jstack status verify
+```
+
+The plan runs the engine and installer tests before previewing local skill changes. It needs no model calls. Only execute trusted plans. Commands run with your local permissions.
 
 ## Research
 

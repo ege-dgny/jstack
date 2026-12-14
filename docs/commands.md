@@ -49,22 +49,22 @@ Start with the desired output. A rewrite alone belongs to rageprompt. For an imp
 | Command and input | Behavior and completion check | Basis |
 |---|---|---|
 | `/proveit <claim>` | State the invariant, run a check and attach the command, observed result and scope. Provide a counterexample on failure and label limited test coverage. | L4, L7 |
-| `/grief <local scenario>` | Exercise unexpected game inputs and boundary cases in a disposable test session. Return failing seeds, steps and observed state or the exact coverage reached. | L2 |
-| `/ratcheck <ruleset>` | Compare strategies across matched seeds. Report win rates, sample sizes, available counters and candidates for player review. | L3 |
+| `/grief <local scenario>` | Exercise unexpected local workflow inputs and boundary cases in a disposable test session. Return failing seeds, steps and observed state or the exact coverage reached. | L2 |
+| `/ratcheck <ruleset>` | Compare policies on matched inputs. Report sample sizes, outcome differences and distributional tradeoffs. | L3 |
 | `/neveragain <reproduction>` | Minimize the failing case, encode it as a regression or property test and show failure before the fix and success afterward. | L5 |
 | `/scuffed <flow>` | Reproduce rough edges. Rank by user impact and attach steps, expected behavior and actual behavior for each finding. | G 07–16 |
 | `/unslop <scope>` | Remove redundant work in small changes. Show the diff and repeat baseline checks. Flag any behavior change for review. | L6, pstack |
 | `/crank <workload> <target>` | Record hardware, baseline and workload, profile one bottleneck and rerun the same benchmark. Report before and after values and whether the target was met. | L6 |
 
-## Product and games
+## Product and user experience
 
 | Command and input | Behavior and completion check | Basis |
 |---|---|---|
 | `/framework <core loop>` | Build the smallest runnable path through input, state and output. Demonstrate one full cycle and a reset. | R photo 3 |
 | `/storyboard <journey>` | Sketch each action, response and transition. Include the first failure and recovery as well as the happy path. | R photo 3 |
 | `/prototype <hypothesis>` | Isolate one uncertain interaction in a disposable slice. Deliver a runnable demo, replay steps and a decision or open question. | R photo 3 |
-| `/isitfun <loop>` | Identify the intended payoff and observe a play session. Separate measurable friction from player comments. Without player feedback, report a hypothesis and a question. | R photo 3 and narrative |
-| `/playtest <scenario>` | Boot the build, follow repeatable actions and compare behavior with expectations. Attach build ID, steps and captures or the launch blocker. | R narrative, L7 |
+| `/isitfun <loop>` | Identify the intended payoff and observe a user journey. Separate measured friction from subjective feedback. | R photo 3 and narrative |
+| `/playtest <scenario>` | Walk through the real user interface, API, CLI or documentation. Record steps, outcomes and the first divergence. | R narrative, L7 |
 | `/adminpanel <state>` | Add local development controls for inspection, scenario setup and reset. Test reset and confirm controls are absent from production. | R photo 3 |
 | `/gamefeel <interaction>` | Compare input response, readability, motion or sound under matched conditions. Attach paired captures, relevant measurements and tradeoffs. | G 13–16, L |
 | `/simulate <scenario> [runs]` | Run a bounded seeded batch, defaulting to one smoke run. Account for successes, failures and skipped runs. Replay a failure to check reproducibility. | L2–3 |

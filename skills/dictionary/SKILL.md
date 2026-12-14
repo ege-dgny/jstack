@@ -1,14 +1,14 @@
 ---
 name: dictionary
-description: "Translate vague product feedback into testable domain terminology."
+description: "Translate vague feedback into domain terminology, plain definitions and tests that distinguish plausible meanings."
 ---
 
 # dictionary
 
 Input — `<complaint>` and any supplied context. Work within the user's scope and available budget. Do not provision paid resources, discard work or publish externally without explicit authorization.
 
-Locate the affected interaction and distinguish player perception from implementation. Offer the smallest set of plausible terms with a plain definition, a discriminator and a measurement.
+Consult the project's language and the user's own definitions before applying general terminology. Identify the affected audience, artifact and observable symptom. Offer only terms that change a decision. Define each in plain language and give a distinguishing question or measurement.
 
-For a missed jump distinguish a late press after leaving a ledge from an early press before landing. Test each timing window independently. End with a rewritten request and mark uncertain interpretations.
+For example, a duplicate report may reflect repeated input rows or a join that multiplies rows. Compare key counts before and after the join. A missed jump before landing points toward input buffering, while a late press after leaving a ledge concerns coyote time.
 
-Separate observed results from unverified work. Include relevant revision and evidence when available, blockers and the next action.
+State what evidence supports each interpretation, what remains uncertain and a concise rewritten request. Avoid presenting an inferred cause as an observed fact.

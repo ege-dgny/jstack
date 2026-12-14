@@ -1,6 +1,6 @@
 ---
 name: framework
-description: "Build a minimal runnable core loop for a new product or game."
+description: "Build the smallest runnable path from input to outcome for a tool, service, data pipeline, app or game."
 ---
 
 # framework

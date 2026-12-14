@@ -1,14 +1,14 @@
 ---
 name: gamefeel
-description: "Compare responsiveness, readability, movement or sound in a matched scene."
+description: "Evaluate perceived responsiveness and clarity in interactive products, including CLIs, websites, mobile apps and games."
 ---
 
 # gamefeel
 
 Input — `<interaction>` and any supplied context. Work within the user's scope and available budget. Do not provision paid resources, discard work or publish externally without explicit authorization.
 
-Translate the complaint into one variable and an observable proxy. Pin camera, input timeline, seed, build settings and device. Capture a baseline and a single authorized variation. For lighting compare visibility from the same player position.
+Translate the complaint into one observable variable. For example, separate time to first progress from time to completion in a CLI, delayed input feedback from a slow request on the web, or camera motion from frame pacing in a game.
 
-Align captures to the same action. Report the measurement and its limits, include performance tradeoffs and ask for a player judgment where needed. If only one capture exists, identify the missing comparison.
+Pin the device, interaction sequence, workload and build. Compare a baseline and an authorized variation with matched conditions. Align captures or logs at the action. Include the interval before the first visible response and the final result when relevant.
 
-Separate observed results from unverified work. Include relevant revision and evidence when available, blockers and the next action.
+Report measurements and variability, tradeoffs and any missing comparison. Distinguish measured latency from perceived quality and leave subjective preference open without user feedback.

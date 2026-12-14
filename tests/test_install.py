@@ -27,6 +27,8 @@ class InstallTests(unittest.TestCase):
 
     def test_catalog_and_round_trip(self):
         self.assertEqual(len(NAMES), 32)
+        guide = (ROOT / "docs/codex/README.md").read_text(encoding="utf-8")
+        self.assertCountEqual(re.findall(r"^\| `\$(\w+)", guide, re.M), NAMES)
         self.run_install("--dry-run")
         self.assertFalse(list(self.project.iterdir()))
         self.run_install()
