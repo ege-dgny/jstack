@@ -18,6 +18,18 @@ Inspired by xQc’s Megacook streams. Independent community project, unaffiliate
 
 Start in Codex with `$spells I maintain a data pipeline. Which skills should I use to investigate a defect?` Then try `$proveit Check whether this migration can safely run twice in disposable SQLite.` For a walkthrough see the [Codex guide](docs/codex/README.md). The [practice cases](tests/field/README.md) and [coaching notes](research/transcripts/README.md#coaching-lesson) explain the design.
 
+## Discover and create spells
+
+A spell is a skill you can reuse. Ask Codex to find a match, suggest a missing workflow or create one directly. In Claude Code use `/spells` instead of `$spells`.
+
+```text
+$spells find a way to check whether a migration is safe to repeat
+$spells discover three missing workflows from our project docs
+$spells create inbox-rollup to summarize open tickets by area and flag missing owners. Never edit the CSV.
+```
+
+After Codex confirms the new skill is available, try `$inbox-rollup reports.csv`. Use `draft` for a preview without file changes. [See scope, catalog search and examples](docs/codex/README.md#discover-and-create-spells).
+
 ## What you can do
 
 | Workflow | Example |

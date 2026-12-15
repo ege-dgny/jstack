@@ -10,7 +10,7 @@ Start with the desired output. A rewrite alone belongs to rageprompt. For an imp
 
 - **Read the dictionary.** Consult project language first. Translate a complaint into a term, define it and explain which observation separates it from a competing explanation. The dictionary skill can help.
 - **Increase entropy.** Preserve details that narrow the answer or inspire a distinct solution. A reference frame, counterexample or protected behavior carries information. Repeating “harder” does not change the acceptance test.
-- **Use spells.** Discover an installed workflow with spells. For recurring corrections propose a rule with a trigger, an action and an exception. Use cookbook for a draft if requested. Never silently save a preference or install a new skill.
+- **Use spells.** Find an installed workflow, discover a missing one, or create a project skill from an idea or correction. Discovery stays read-only. Use cookbook to distill a verified session into a draft.
 
 ## Shared execution rules
 
@@ -38,7 +38,7 @@ Start with the desired output. A rewrite alone belongs to rageprompt. For an imp
 |---|---|---|
 | `/juice <goal> [limit]` | Identify the most valuable extra check or alternative. Show its incremental budget and run only within available limits. Report what the extra effort changed. | A 00–23 |
 | `/rageprompt <rough request>` | Turn a completed utterance into a goal, constraints, observable checks and unresolved decisions. Preserve the original intent and flag ambiguous operations. | G 00–16, C 03–30 |
-| `/spells [intent]` | List available skills, required inputs and side effects. Distinguish installed commands from planned ones and show one matching invocation. | R photo 3 |
+| `/spells [find, discover, draft or create] [intent]` | Find existing skills, verify catalog options, suggest new spells or author a project SKILL.md on request. Return a usable example and discovery status. | R photo 3 |
 | `/dictionary <complaint>` | Suggest domain terms with definitions and one observable check per term. Identify any term that depends on an assumption. | R narrative, L |
 | `/reference <examples>` | Extract relevant traits with source links and translate each into a comparison criterion. Mark inaccessible examples. | R photo 3 |
 | `/cookbook <successful run>` | Draft a reusable, project-scoped skill from verified steps. Remove secrets and machine-specific values. Validate against a second example before recommending installation. | ECC, J |

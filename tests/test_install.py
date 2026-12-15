@@ -45,6 +45,18 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(extra.read_text(), "mine")
         self.assertFalse(list(self.project.rglob("SKILL.md")))
 
+    def test_custom_spell_survives_updates_and_removal(self):
+        self.run_install()
+        paths = [base / "inbox-rollup/SKILL.md" for base in (self.codex, self.claude)]
+        body = "---\nname: inbox-rollup\ndescription: Summarize tickets.\n---\nCount open tickets.\n"
+        for path in paths:
+            path.parent.mkdir()
+            path.write_text(body)
+        self.run_install()
+        self.run_install("--uninstall")
+        for path in paths:
+            self.assertEqual(path.read_text(), body)
+
     def test_collision_and_prefix(self):
         other = self.claude / "swarm/SKILL.md"
         other.parent.mkdir(parents=True)

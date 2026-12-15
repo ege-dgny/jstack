@@ -19,6 +19,21 @@ codex exec --ephemeral --sandbox read-only '$proveit Check the quickstart comman
 
 A skill is an instruction set. It runs with the tools, permissions and costs of the selected Codex session. Review unfamiliar scripts or plans first. Use synthetic inputs and a sandbox for trials. A read-only assignment may still execute project code. The engine is unnecessary for the examples below.
 
+## Discover and create spells
+
+Start with the outcome. No special command grammar is required. For Claude Code swap the leading dollar sign for a slash.
+
+- **Find an existing skill.** `$spells find a way to compare two approaches to caching` ranks available matches and shows their actual invocation names.
+- **Discover missing workflows.** `$spells discover two new spells from our contributor guide and repeated review comments. Stay local.` returns proposals and explains what each adds. It leaves files alone.
+- **Search outside the project.** `$spells discover spreadsheet skills in the public Codex catalog. Include sources and required access.` asks for verified options where a catalog is accessible. Review candidates separately before installing.
+- **Preview a custom skill.** `$spells draft inbox-rollup for Friday ticket triage` returns Markdown in chat.
+- **Create one.** `$spells create inbox-rollup from README.md. Count open tickets by area, flag missing owners by row number and never modify the input CSV.` writes a new project skill when permitted. Add “for both Codex and Claude Code” to target both hosts.
+- **Teach a correction.** `$spells save this as a spell called release-proof. When I ask for release evidence, show the tested revision and skipped checks. Never publish.`
+
+By default the new file belongs to the current project and host. Check `.agents/skills/inbox-rollup/SKILL.md` for Codex or `.claude/skills/inbox-rollup/SKILL.md` for Claude Code. Review the file before sharing it. Custom skills are separate from the 32 bundled ones. The jstack installer leaves them in place on upgrade and removal.
+
+If a host blocks skill installation, creation can still save a review copy at `spells/inbox-rollup/SKILL.md` or return the draft inline. Review it before placing it at the intended path through an authorized editor. A review copy is inactive. Start a fresh session if necessary. Check that the new skill is listed before calling `$inbox-rollup reports.csv`. For a conflicting name, supply a new name instead of overwriting an existing skill.
+
 ## Pick a skill by the outcome
 
 These are example prompts for your own project. Substitute real paths and constraints. See the [results](results.md) for the subset actually run.
@@ -27,7 +42,7 @@ These are example prompts for your own project. Substitute real paths and constr
 
 | Codex prompt | Look for |
 |---|---|
-| `$spells Which skills fit an unreliable nightly import?` | Installed choices and their effects |
+| `$spells discover missing workflows for our nightly import` | Existing matches and proposed skills |
 | `$rageprompt Our search forgets filters on Back. Keep the sort. Draft only.` | A brief with protected behavior |
 | `$dictionary The report doubles orders after a join. Explain likely terms and a test.` | A way to distinguish causes |
 | `$reference Compare the attached onboarding examples for keyboard access.` | Observable criteria tied to each source |
