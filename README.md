@@ -6,17 +6,31 @@ Inspired by xQc’s Megacook streams. Independent community project, unaffiliate
 
 [Codex guide](docs/codex/README.md) · [Demo results](docs/codex/results.md) · [Try the engine](#try-the-engine) · [Install skills](#install-skills) · [All 32 commands](docs/commands.md) · [Engine guide](docs/engine.md)
 
-## Five workflows to start with
+## Five skills to start with
 
-| Intent | Claude Code | Codex | What comes back |
-| --- | --- | --- | --- |
-| Turn a rant into a brief | `/rageprompt` | `$rageprompt` | One prompt that preserves examples, taste and boundaries |
-| Deliver a working change | `/megacook` | `$megacook` | Integrated work with a replayable check for each requirement |
-| Divide independent work | `/swarm` | `$swarm` | An owner and result per task, plus the combined check |
-| Compare approaches | `/battle` | `$battle` | Isolated trials, common tests and a reasoned decision or tie |
-| Challenge a claim | `/proveit` | `$proveit` | A counterexample, bounded verification or an explicit gap |
+Use `/name` in Claude Code or `$name` in Codex. Give the skill a goal, the relevant files and any limits.
 
-Start in Codex with `$spells I maintain a data pipeline. Which skills should I use to investigate a defect?` Then try `$proveit Check whether this migration can safely run twice in disposable SQLite.` For a walkthrough see the [Codex guide](docs/codex/README.md). The [practice cases](tests/field/README.md) and [coaching notes](research/transcripts/README.md#coaching-lesson) explain the design.
+| Claude Code | Codex | What it does |
+| --- | --- | --- |
+| `/megacook` | `$megacook` | Takes a goal from investigation through implementation. Reproduces the problem, makes the change and checks the result through the real user workflow. |
+| `/swarm` | `$swarm` | Splits independent tasks among available workers, gives each a clear owner and checks the combined result. Keeps tightly coupled edits together. |
+| `/dictionary` | `$dictionary` | Turns a vague symptom into precise terms. Explains each in plain language and gives you a test to tell the possible causes apart. |
+| `/spells` | `$spells` | Finds existing skills, suggests missing workflows and creates reusable project skills from your own instructions or corrections. |
+| `/juice` | `$juice` | Spends a bounded amount of extra effort on the weakest part of an answer. Runs another check or comparison and reports what changed. |
+
+### Example workflow
+
+Suppose a weekly report sometimes counts orders twice. Start with the symptom and move toward a verified fix.
+
+```text
+$dictionary Why might joining orders to status history double the total?
+$swarm In parallel, check the query and the test fixtures. Report findings only.
+$megacook Fix the confirmed cause and add a regression test. Keep the CSV format.
+$juice Use one extra local check to test an order with no status history.
+$spells create report-check to repeat these checks on future reports without editing data.
+```
+
+Parallel execution depends on the host and its permissions. Juice works within existing limits and cannot increase your subscription or token quota.
 
 ## Discover and create spells
 
@@ -88,6 +102,12 @@ python3 -m jstack status verify
 ```
 
 The plan runs the engine and installer tests before previewing local skill changes. It needs no model calls. Only execute trusted plans. Commands run with your local permissions.
+
+## Contributing
+
+Built by [Ege Doğanay](https://github.com/ege-dgny) and released under the [MIT License](LICENSE). Contributions are welcome. [Report a bug or propose a skill](https://github.com/ege-dgny/jstack/issues/new/choose), [fork the repository](https://github.com/ege-dgny/jstack/fork) or [open a pull request](https://github.com/ege-dgny/jstack/compare).
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup and tests. Use [private security reporting](SECURITY.md) for sensitive issues.
 
 ## Research
 

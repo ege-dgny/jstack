@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = set(re.findall(r"^\| `/(\w+)", (ROOT / "docs/commands.md").read_text(), re.M))
+NAMES = {path.parent.name for path in (ROOT / "skills").glob("*/SKILL.md")}
 
 
 class InstallTests(unittest.TestCase):
@@ -26,9 +26,11 @@ class InstallTests(unittest.TestCase):
         return result.stdout
 
     def test_catalog_and_round_trip(self):
-        self.assertEqual(len(NAMES), 32)
+        self.assertTrue(NAMES)
+        catalog = (ROOT / "docs/commands.md").read_text(encoding="utf-8")
+        self.assertCountEqual(re.findall(r"^\| `/([a-z0-9-]+)", catalog, re.M), NAMES)
         guide = (ROOT / "docs/codex/README.md").read_text(encoding="utf-8")
-        self.assertCountEqual(re.findall(r"^\| `\$(\w+)", guide, re.M), NAMES)
+        self.assertCountEqual(re.findall(r"^\| `\$([a-z0-9-]+)", guide, re.M), NAMES)
         self.run_install("--dry-run")
         self.assertFalse(list(self.project.iterdir()))
         self.run_install()

@@ -51,7 +51,8 @@ for doc in docs:
             headings = [re.sub(r'\[([^]]+)\]\([^)]+\)', r'\1', h) for h in headings]
             anchors = [re.sub(r'[^\w -]', '', h.lower()).replace(' ', '-') for h in headings]
             check(fragment in anchors, f"Missing heading in {target}: {fragment}")
-commands = re.findall(r'^\| `/(\w+)', (root / "docs/commands.md").read_text(), re.M)
-check(len(commands) == len(set(commands)) == 32, "Check command count and duplicates")
+commands = re.findall(r'^\| `/([a-z0-9-]+)', (root / "docs/commands.md").read_text(), re.M)
+skill_names = sorted(path.parent.name for path in (root / "skills").glob("*/SKILL.md"))
+check(skill_names and sorted(commands) == skill_names, "Catalog and skill folders differ")
 print(f"Verified {len(sources)} sources, {len(files)} files, {clips} playable clips, "
       f"3 repositories, {len(docs)} documents and {len(commands)} command names.")
