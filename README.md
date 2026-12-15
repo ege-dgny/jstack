@@ -1,127 +1,178 @@
-# jstack · Juicer Stack
+# jstack 🧃
 
-**Run your swarm from the terminal.** jstack combines 32 skills for Codex and Claude Code with a local CLI for parallel tasks, worker budgets and resumable runs.
+**the juicer stack. 32 skills for Claude Code and Codex.**
 
-Inspired by xQc’s Megacook streams. Independent community project, unaffiliated with xQc.
+i'm [ege](https://github.com/ege-dgny). i watched xQc explain what he meant by “swarm” and, in the same breath, tell his agent to get the biome guys back to work. [that clip](https://www.instagram.com/reel/Dg2qE-uI4lN/) is basically the spec for `/swarm`.
 
-[Codex guide](docs/codex/README.md) · [Demo results](docs/codex/results.md) · [Try the engine](#try-the-engine) · [Install skills](#install-skills) · [All 32 commands](docs/commands.md) · [Engine guide](docs/engine.md)
+my favorite part of the [prompting lesson](https://x.com/alexmichael/status/2132289701050532012) was when xQc realized he could turn the stuff he kept telling his agent into his own spells.
 
-## Five skills to start with
+so i built jstack. you can rant at it for five minutes, ask it what the hell the thing you're describing is called, then tell it to megacook. and when it says “fixed”, you get to say `/proveit`.
 
-Use `/name` in Claude Code or `$name` in Codex. Give the skill a goal, the relevant files and any limits.
+[download zip](https://github.com/ege-dgny/jstack/archive/refs/heads/main.zip) · [install](#install) · [all 32 skills](docs/commands.md) · [real prompts and outputs](docs/codex/results.md)
 
-| Claude Code | Codex | What it does |
+## install
+
+open a terminal **in the project you want to work on**. you'll need Python 3.9+ and either Claude Code or Codex. the skills don't need any pip packages. the commands below use a macOS or Linux shell.
+
+### download with git
+
+```sh
+git clone https://github.com/ege-dgny/jstack.git "$HOME/jstack"
+```
+
+no git? [download the zip](https://github.com/ege-dgny/jstack/archive/refs/heads/main.zip), unzip it and move the extracted folder to your home directory. rename it from `jstack-main` to `jstack`.
+
+### pick your agent
+
+stay in your project directory. run **one** of these.
+
+```sh
+# Claude Code — /megacook, /swarm, /spells
+python3 "$HOME/jstack/install.py" --host claude
+
+# Codex — $megacook, $swarm, $spells
+python3 "$HOME/jstack/install.py" --host codex
+
+# both
+python3 "$HOME/jstack/install.py" --host both
+```
+
+add `--dry-run` to preview the files first. the installer copies Markdown skills into `.claude/skills/` or `.agents/skills/` in the current project. open a fresh session there.
+
+## just megacook it
+
+give it the annoying thing you were about to fix yourself. here's one you can adapt.
+
+**Claude Code**
+
+```text
+/megacook our csv export is cooked. "Doe, Jane" turns into two columns
+and 001 comes back as 1. reproduce it, fix it and show me the exported file.
+```
+
+**Codex**
+
+```text
+$megacook our csv export is cooked. "Doe, Jane" turns into two columns
+and 001 comes back as 1. reproduce it, fix it and show me the exported file.
+```
+
+megacook follows the bug from the input to the file the user actually gets. if the exporter wrote `001` and your spreadsheet ate the zeros, that's a pretty good thing to know **before** rewriting the exporter.
+
+want to try something read-only first? type `/spells what can you help me with in this repo?` in Claude Code or `$spells what can you help me with in this repo?` in Codex.
+
+## five spells i'd start with
+
+| Claude Code | Codex | when to use it |
 | --- | --- | --- |
-| `/megacook` | `$megacook` | Takes a goal from investigation through implementation. Reproduces the problem, makes the change and checks the result through the real user workflow. |
-| `/swarm` | `$swarm` | Splits independent tasks among available workers, gives each a clear owner and checks the combined result. Keeps tightly coupled edits together. |
-| `/dictionary` | `$dictionary` | Turns a vague symptom into precise terms. Explains each in plain language and gives you a test to tell the possible causes apart. |
-| `/spells` | `$spells` | Finds existing skills, suggests missing workflows and creates reusable project skills from your own instructions or corrections. |
-| `/juice` | `$juice` | Spends a bounded amount of extra effort on the weakest part of an answer. Runs another check or comparison and reports what changed. |
+| `/megacook` | `$megacook` | you know what should happen. let the agent trace it, build it and show you how to check it. |
+| `/swarm` | `$swarm` | you've got work that can happen at the same time. give each piece an owner and check that it all works together. |
+| `/dictionary` | `$dictionary` | you can describe the problem but don't know the words. learn the terms and how to tell them apart. |
+| `/spells` | `$spells` | you've explained the same thing three times. find a skill that does it or make your own. |
+| `/juice` | `$juice` | you've got time for one more check. spend it on the part of the answer most likely to be wrong. |
 
-### Example workflow
+## what i'd actually type
 
-Suppose a weekly report sometimes counts orders twice. Start with the symptom and move toward a verified fix.
-
-```text
-$dictionary Why might joining orders to status history double the total?
-$swarm In parallel, check the query and the test fixtures. Report findings only.
-$megacook Fix the confirmed cause and add a regression test. Keep the CSV format.
-$juice Use one extra local check to test an order with no status history.
-$spells create report-check to repeat these checks on future reports without editing data.
-```
-
-Parallel execution depends on the host and its permissions. Juice works within existing limits and cannot increase your subscription or token quota.
-
-## Discover and create spells
-
-A spell is a skill you can reuse. Ask Codex to find a match, suggest a missing workflow or create one directly. In Claude Code use `/spells` instead of `$spells`.
+**Claude Code**
 
 ```text
-$spells find a way to check whether a migration is safe to repeat
-$spells discover three missing workflows from our project docs
-$spells create inbox-rollup to summarize open tickets by area and flag missing owners. Never edit the CSV.
+/dictionary why does the revenue number double when i join orders to status history?
+/swarm check the query and the test data in parallel. tell me where the extra rows come from.
+/megacook fix the double counting. keep the report format exactly the same.
+/juice give it one more pass. what happens to orders with no status history?
+/proveit run it on a tiny dataset where we can add up the total by hand.
 ```
 
-After Codex confirms the new skill is available, try `$inbox-rollup reports.csv`. Use `draft` for a preview without file changes. [See scope, catalog search and examples](docs/codex/README.md#discover-and-create-spells).
+**Codex**
 
-## What you can do
-
-| Workflow | Example |
-| --- | --- |
-| Turn a rough prompt into a brief | `$rageprompt the filter resets when I go back to invoices` |
-| Compare implementations in separate worktrees | `/battle try two ways to reduce frame time` |
-| Split work between existing agent sessions | [Claim a release review in Codex and a test pass in Claude Code](docs/engine.md#coordinate-two-agent-sessions) |
-| Pause and pick up later | Stop new claims, save a handoff and resume from SQLite |
-| Check the actual result | `$proveit the installer preserves locally edited skills` |
-
-The skills are portable instructions. The engine runs local command arrays and tracks work claimed by existing agent sessions. It never starts paid agents automatically.
-
-## Install skills
-
-From a checkout with Python 3.9 or newer, run the installer. The default target is the current directory.
-
-```sh
-python3 install.py --dry-run
-python3 install.py
+```text
+$dictionary why does the revenue number double when i join orders to status history?
+$swarm check the query and the test data in parallel. tell me where the extra rows come from.
+$megacook fix the double counting. keep the report format exactly the same.
+$juice give it one more pass. what happens to orders with no status history?
+$proveit run it on a tiny dataset where we can add up the total by hand.
 ```
 
-Start a fresh agent session in that directory. Try a read-only request first.
+send these one at a time. let the answer change what you ask next.
 
-| Goal | Codex | Claude Code |
-|---|---|---|
-| Find a workflow | `$spells compare two designs` | `/spells compare two designs` |
-| Translate feedback | `$rageprompt the report doubles some orders` | `/rageprompt the report doubles some orders` |
-| Coordinate work | `$swarm in parallel, review documentation and tests separately` | `/swarm in parallel, review documentation and tests separately` |
-| Verify a claim | `$proveit the installer preserves edited skills` | `/proveit the installer preserves edited skills` |
+one thing i took from the stream was **don't swarm everything**. if three agents need to edit the same six lines, congratulations, you just invented a merge conflict. swarm keeps coupled work together. parallel execution depends on your host and permissions. juice works within your existing budget.
 
-See the [full command catalog](docs/commands.md) for inputs, expected outputs and manual acceptance scenarios.
+## make your own spells
 
-## Install elsewhere, update or remove
+say you spend every friday counting open support tickets and chasing people who forgot to assign an owner. teach the agent once.
+
+| | Claude Code | Codex |
+| --- | --- | --- |
+| discover | `/spells discover repeated work in our support docs` | `$spells discover repeated work in our support docs` |
+| create | `/spells create inbox-rollup to count open tickets by area and flag missing owners. never edit the csv.` | `$spells create inbox-rollup to count open tickets by area and flag missing owners. never edit the csv.` |
+| use it | `/inbox-rollup reports.csv` | `$inbox-rollup reports.csv` |
+
+`inbox-rollup` is yours to create. it isn't bundled. use `draft` if you want to read the instructions first. if your agent can't write to its skills folder, you'll get a draft to review and install. [how custom spells work](docs/codex/README.md#discover-and-create-spells)
+
+## does it work?
+
+i ran [ten demos in Codex](docs/codex/results.md). my favorite was a SQLite migration that ran twice without a single error.
+
+| after | ready | done |
+| --- | ---: | ---: |
+| first run | 1 | 1 |
+| second run | 2 | 2 |
+
+`IF NOT EXISTS` protected the table. the inserts ran every time. [here's the exact prompt, answer and reproduction](docs/codex/results.md#proveit).
+
+the [CSV fix](docs/codex/results.md#megacook) also passed a separate check with 1,000 generated rows. the [swarm demo](docs/codex/results.md#swarm) used one worker, so it tells you nothing about parallel speedups. these are small, reproducible examples. i haven't benchmarked jstack against a plain agent.
+
+[inputs and generated files](docs/codex/artifacts.md) · [practice cases](tests/field/README.md) · [Codex guide](docs/codex/README.md)
+
+<details>
+<summary>update, remove or avoid a name collision</summary>
+
+from your project directory, update the download and rerun the installer with the same host and prefix. for a zip install, replace the download with a freshly extracted copy instead of running git pull.
 
 ```sh
-python3 install.py --target /path/to/project --host both
-python3 install.py --target /path/to/project --host claude --prefix jstack-
-python3 install.py --target /path/to/project --host claude --prefix jstack- --uninstall
+# update a git download
+git -C "$HOME/jstack" pull --ff-only
+
+# update Claude Code skills
+python3 "$HOME/jstack/install.py" --host claude
+
+# update Codex skills
+python3 "$HOME/jstack/install.py" --host codex
 ```
 
-- Choose `codex`, `claude` or `both`. The installer copies each [canonical skill](skills/megacook/SKILL.md) into `.agents/skills` and/or `.claude/skills`. Copies are self-contained. This checkout ignores its generated directories. Other projects can choose whether to track theirs.
-- Rerun with the same options to update unchanged copies. A checksum protects local edits. Edit the canonical source for lasting changes. Use `--uninstall` with matching options to remove managed copies.
-- Preflight checks catch destination conflicts and same-name project Claude commands before writing. Inspect global or plugin conflicts separately. Use `--prefix jstack-` for names like `$jstack-swarm` and `/jstack-swarm`. A different prefix creates another installation.
-- Run `python3 tests/test_install.py` for installer tests. With both CLIs installed, `JSTACK_HOST_TESTS=1 python3 tests/test_install.py` also checks local discovery in a temporary Git project without submitting a model prompt.
-
-## Try the engine
-
-The optional local runner works independently of the skills. With Git and Python 3.9+, review [the checks plan](examples/checks.json) and run the following in a fresh checkout.
+if another stack already owns a name, add `--prefix jstack-` on the first install. that gives you `/jstack-swarm` in Claude Code and `$jstack-swarm` in Codex. changing the prefix creates a separate installation.
 
 ```sh
-git clone https://github.com/ege-dgny/jstack.git
-cd jstack
+# remove the unprefixed Claude Code and Codex copies from this project
+python3 "$HOME/jstack/install.py" --host both --uninstall
+```
+
+use the same prefix when uninstalling. the installer checks for local edits and leaves your custom spells alone.
+
+</details>
+
+<details>
+<summary>optional CLI for runs that need a checkpoint</summary>
+
+the skills work without the engine. if you want a persistent queue, task claims and worker budgets, try the [checks plan](examples/checks.json) from the jstack download. the checks need Git and run locally without calling a model.
+
+```sh
+cd "$HOME/jstack"
 python3 -m jstack create verify examples/checks.json
 python3 -m jstack run verify examples/checks.json
 python3 -m jstack status verify
 ```
 
-The plan runs the engine and installer tests before previewing local skill changes. It needs no model calls. Only execute trusted plans. Commands run with your local permissions.
+use a fresh run ID to start over. review plans first. commands inherit your local permissions and environment. the runner tracks work claimed by existing agent sessions. it doesn't start paid agents for you.
 
-## Contributing
+[engine guide](docs/engine.md) · [security](SECURITY.md)
 
-Built by [Ege Doğanay](https://github.com/ege-dgny) and released under the [MIT License](LICENSE). Contributions are welcome. [Report a bug or propose a skill](https://github.com/ege-dgny/jstack/issues/new/choose), [fork the repository](https://github.com/ege-dgny/jstack/fork) or [open a pull request](https://github.com/ege-dgny/jstack/compare).
+</details>
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup and tests. Use [private security reporting](SECURITY.md) for sensitive issues.
+## make it yours
 
-## Research
+if you've got a spell so good you get annoyed when you open a repo without it, [send a PR](CONTRIBUTING.md). include the prompt you used and what happened. [bug reports](https://github.com/ege-dgny/jstack/issues/new/choose) are welcome too.
 
-Start with [how xQc delegates](research/prompting-habits.md), then explore the [utility inventory](research/utilities.md) and [command catalog](docs/commands.md).
+i borrowed ideas from [gstack](https://github.com/garrytan/gstack), [pstack](https://github.com/cursor/plugins/tree/main/pstack) and [ECC](https://github.com/affaan-m/ECC). [here's what stuck](research/reference-comparison.md). the [stream notes](research/transcripts/README.md) are here if you want to see where the spells came from.
 
-A typical flow would turn a rough complaint into a testable brief with `/rageprompt`, split independent work with `/swarm`, check progress with `jstack status RUN` and demonstrate the outcome with `/proveit`. A user can interrupt with `/pause`.
-
-- [Viewing log](research/transcripts/README.md) covers five clips, three screenshots and the accompanying posts.
-- [Reference comparison](research/reference-comparison.md) explains what jstack borrows from gstack, pstack and ECC.
-- [Design principles](docs/philosophy.md) describe how to translate expressive prompts into bounded work.
-- [Source manifest](research/sources.json) pins repository revisions and records local asset sizes and SHA-256 hashes.
-
-## Maintainer archive
-
-The reference clones, media, raw transcription and screenshots stay in this workspace and are ignored by Git. The archive is excluded from the public repository. The source links and research notes remain usable in a fresh checkout. The pinned clones contain one revision each, including the full Cursor plugins tree with pstack inside it.
-
-Run `python3 research/verify.py` from this workspace with Git and FFmpeg installed to check the archive, decode the clips, verify reference revisions and check documentation links.
+[MIT](LICENSE) · [Ege Doğanay](https://github.com/ege-dgny) · independent project, unaffiliated with xQc.
