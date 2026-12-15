@@ -2,26 +2,16 @@
 
 32 skills for Claude Code and Codex, inspired by xQc’s megacook streams.
 
-## download & install
+## install
 
-[Download the ZIP](https://github.com/ege-dgny/jstack/archive/refs/heads/main.zip) and extract it to `~/jstack`, or clone with Git.
-
-```sh
-git clone https://github.com/ege-dgny/jstack.git "$HOME/jstack"
-```
-
-From your project directory, run **one** of these with Python 3.9+.
+Run from your project directory with Git and Python 3.9+.
 
 ```sh
-# Claude Code
-python3 "$HOME/jstack/install.py" --host claude
-
-# Codex
-python3 "$HOME/jstack/install.py" --host codex
-
-# Both
-python3 "$HOME/jstack/install.py" --host both
+git clone --depth 1 https://github.com/ege-dgny/jstack.git "$HOME/jstack" &&
+  python3 "$HOME/jstack/install.py" --host both
 ```
+
+For just Claude Code or Codex, replace `--host both` with `--host claude` or `--host codex`.
 
 ## usage
 
